@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sponsorships | T.A</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #111;
+        color: #fff;
+        line-height: 1.6;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: rgba(0, 0, 0, 0.9);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .logo {
+        height: 60px;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+      }
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1em;
+        transition: color 0.3s ease;
+      }
+      nav ul li a:hover {
+        color: #e91e63;
+      }
+      .sponsorships {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+      .sponsorships h1 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-align: center;
+        color: #e91e63;
+      }
+      .sponsorships-section {
+        margin-bottom: 50px;
+      }
+      .sponsorships-section h2 {
+        font-size: 2em;
+        margin-bottom: 15px;
+        color: #e91e63;
+      }
+      .sponsorships-section ul {
+        list-style: none;
+        padding: 0;
+      }
+      .sponsorships-section ul li {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+      }
+      form {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 8px;
+      }
+      form label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+      }
+      form input,
+      form textarea,
+      form button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1em;
+      }
+      form input,
+      form textarea {
+        background: #222;
+        color: #fff;
+      }
+      form button {
+        background: #e91e63;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      form button:hover {
+        background: #c2185b;
+      }
+      footer {
+        margin-top: 60px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        color: #999;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><img src="Logo-for-music.png" alt="My Logo" class="logo" /></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="tickets.html">Tickets</a></li>
+          <li><a href="gallery.html">Gallery & Songs</a></li>
+          <li><a href="merch.html">Merch</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="sponsorships">
+      <h1>Sponsorships</h1>
+
+      <!-- Past Sponsorships -->
+      <div class="sponsorships-section">
+        <h2>Past Sponsorships</h2>
+        <ul>
+          <li>
+            <strong>Samsung</strong> — Sponsored my 2021 tour across 3 cities.
+          </li>
+          <li>
+            <strong>Death Row Records</strong> — Supported my debut album
+            release in 2022.
+          </li>
+          <li>
+            <strong>MTV</strong> — Collaborated on promotional events in 2023.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Future Sponsorships -->
+      <div class="sponsorships-section">
+        <h2>Future Sponsorships</h2>
+        <ul>
+          <li>
+            <strong>Sony Music Entertainment</strong> — Lined up for the 2025
+            world tour.
+          </li>
+          <li>
+            <strong>Apple Music</strong> — Working together on a limited merch
+            collection.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sponsorship Form -->
+      <div>
+        <div style="max-width: 500px; margin: 1rem 0">
+          <form id="n8nForm">
+            <label
+              >Name<br />
+              <input
+                type="text"
+                name="Name"
+                required
+                style="width: 100%; margin-bottom: 0.5rem"
+              /> </label
+            ><br />
+
+            <label
+              >Email<br />
+              <input
+                type="email"
+                name="Email"
+                required
+                style="width: 100%; margin-bottom: 0.5rem"
+              /> </label
+            ><br />
+
+            <label
+              >Message<br />
+              <textarea
+                name="Message"
+                required
+                style="width: 100%; margin-bottom: 0.5rem"
+              ></textarea></label
+            ><br />
+
+            <button type="submit">Submit</button>
+            <div
+              id="n8nStatus"
+              style="margin-top: 0.5rem; font-size: 0.9rem"
+            ></div>
+          </form>
+        </div>
+
+        <script>
+          document
+            .getElementById("n8nForm")
+            .addEventListener("submit", async function (e) {
+              e.preventDefault();
+              const status = document.getElementById("n8nStatus");
+
+              // 👉 Replace with your n8n webhook URL
+              const N8N_WEBHOOK_URL =
+                "https://tammy-arnold.app.n8n.cloud/webhook/form-sumbit";
+
+              const formData = new FormData(this);
+              const data = Object.fromEntries(formData.entries());
+
+              try {
+                const res = await fetch(N8N_WEBHOOK_URL, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(data),
+                });
+
+                if (res.ok) {
+                  status.textContent = "✅ Thank you! Your response was saved.";
+                  status.style.color = "green";
+                  this.reset();
+                } else {
+                  status.textContent = "⚠️ Error submitting form.";
+                  status.style.color = "red";
+                }
+              } catch (err) {
+                console.error(err);
+                status.textContent = "⚠️ Could not connect to server.";
+                status.style.color = "red";
+              }
+            });
+        </script>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Tammy Arnold. All Rights Reserved.</p>
+    </footer>
+  </body>
+  <link
+    href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+    rel="stylesheet"
+  />
+  <script type="module">
+    import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+
+    createChat({
+      webhookUrl:
+        "https://tammy-arnold.app.n8n.cloud/webhook/af9b8191-2594-419a-bbd7-7e0a815071c5/chat",
+      // ... other configuration options
+      initialMessages: [
+        "Hi there! 👋",
+        "My name is Azek.Jr. How can I assist you today?",
+      ],
+      // ... other configuration options
+    });
+  </script>
+</html>
